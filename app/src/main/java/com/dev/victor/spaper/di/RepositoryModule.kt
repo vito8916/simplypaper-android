@@ -1,6 +1,8 @@
 package com.dev.victor.spaper.di
 
+import com.dev.victor.spaper.data.repository.UserPreferencesRepositoryImpl
 import com.dev.victor.spaper.data.repository.WallpaperRepositoryImpl
+import com.dev.victor.spaper.domain.repository.UserPreferencesRepository
 import com.dev.victor.spaper.domain.repository.WallpaperRepository
 import dagger.Binds
 import dagger.Module
@@ -15,4 +17,8 @@ abstract class RepositoryModule {
     @Binds
     @Singleton
     abstract fun bindWallpaperRepository(impl: WallpaperRepositoryImpl): WallpaperRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindUserPreferencesRepository(impl: UserPreferencesRepositoryImpl): UserPreferencesRepository
 }
