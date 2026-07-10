@@ -6,19 +6,8 @@ enum class ThemeMode {
     DARK,
 }
 
-enum class AccentColor {
-    DYNAMIC,
-    INDIGO,
-    TEAL,
-    DEEP_PURPLE,
-    RED,
-    BLUE_GREY,
-    DARK_GREY,
-}
-
 data class UserPreferences(
     val themeMode: ThemeMode = ThemeMode.SYSTEM,
-    val accentColor: AccentColor = AccentColor.DYNAMIC,
     val gridColumns: Int = 2,
 )
 

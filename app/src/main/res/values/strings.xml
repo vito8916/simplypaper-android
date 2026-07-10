@@ -29,14 +29,6 @@
     <string name="settings_theme_system">System default</string>
     <string name="settings_theme_light">Light</string>
     <string name="settings_theme_dark">Dark</string>
-    <string name="settings_accent_color">Accent color</string>
-    <string name="settings_accent_dynamic">Dynamic (from wallpaper)</string>
-    <string name="settings_accent_indigo">Indigo</string>
-    <string name="settings_accent_teal">Teal</string>
-    <string name="settings_accent_deep_purple">Deep Purple</string>
-    <string name="settings_accent_red">Red</string>
-    <string name="settings_accent_blue_grey">Blue Grey</string>
-    <string name="settings_accent_dark_grey">Dark Grey</string>
     <string name="settings_grid_columns">Grid columns</string>
     <string name="settings_grid_columns_decrease">Decrease grid columns</string>
     <string name="settings_grid_columns_increase">Increase grid columns</string>

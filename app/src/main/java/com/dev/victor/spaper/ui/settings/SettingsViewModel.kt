@@ -2,7 +2,6 @@ package com.dev.victor.spaper.ui.settings
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.dev.victor.spaper.domain.model.AccentColor
 import com.dev.victor.spaper.domain.model.ThemeMode
 import com.dev.victor.spaper.domain.model.UserPreferences
 import com.dev.victor.spaper.domain.repository.UserPreferencesRepository
@@ -27,10 +26,6 @@ class SettingsViewModel @Inject constructor(
 
     fun onThemeModeSelected(themeMode: ThemeMode) {
         viewModelScope.launch { userPreferencesRepository.setThemeMode(themeMode) }
-    }
-
-    fun onAccentColorSelected(accentColor: AccentColor) {
-        viewModelScope.launch { userPreferencesRepository.setAccentColor(accentColor) }
     }
 
     fun onGridColumnsChanged(gridColumns: Int) {

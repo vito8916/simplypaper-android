@@ -12,7 +12,6 @@ import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.LocalContext
-import com.dev.victor.spaper.domain.model.AccentColor
 import com.dev.victor.spaper.domain.model.ThemeMode
 
 private val DarkColors = darkColorScheme(
@@ -31,7 +30,6 @@ private val LightColors = lightColorScheme(
 @Composable
 fun SimplyPaperTheme(
     themeMode: ThemeMode = ThemeMode.SYSTEM,
-    accentColor: AccentColor = AccentColor.DYNAMIC,
     content: @Composable () -> Unit,
 ) {
     val darkTheme = when (themeMode) {
@@ -39,16 +37,13 @@ fun SimplyPaperTheme(
         ThemeMode.LIGHT -> false
         ThemeMode.DARK -> true
     }
-    val seed = accentColor.seedColor
     val colorScheme = when {
         // Material You dynamic color (from the device wallpaper) is only available on API 31+.
-        seed == null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
+        Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
             val context = LocalContext.current
             if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
         }
-        seed == null -> if (darkTheme) DarkColors else LightColors
-        darkTheme -> DarkColors.copy(primary = seed, tertiary = seed)
-        else -> LightColors.copy(primary = seed, tertiary = seed)
+        else -> if (darkTheme) DarkColors else LightColors
     }
 
     MaterialExpressiveTheme(

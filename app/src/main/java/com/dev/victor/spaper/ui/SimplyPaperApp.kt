@@ -49,7 +49,7 @@ private fun albumRoute(albumId: String, albumTitle: String) =
 fun SimplyPaperApp(viewModel: AppPreferencesViewModel = hiltViewModel()) {
     val preferences by viewModel.userPreferences.collectAsStateWithLifecycle()
 
-    SimplyPaperTheme(themeMode = preferences.themeMode, accentColor = preferences.accentColor) {
+    SimplyPaperTheme(themeMode = preferences.themeMode) {
         SimplyPaperScaffold()
     }
 }

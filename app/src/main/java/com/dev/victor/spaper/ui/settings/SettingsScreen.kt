@@ -1,22 +1,15 @@
 package com.dev.victor.spaper.ui.settings
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowForwardIos
 import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Remove
 import androidx.compose.material.icons.outlined.Gavel
 import androidx.compose.material.icons.outlined.Info
@@ -31,17 +24,13 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.dev.victor.spaper.R
-import com.dev.victor.spaper.domain.model.AccentColor
 import com.dev.victor.spaper.domain.model.GRID_COLUMNS_RANGE
 import com.dev.victor.spaper.domain.model.ThemeMode
-import com.dev.victor.spaper.ui.theme.seedColor
 
 @Composable
 fun SettingsScreen(
@@ -60,25 +49,6 @@ fun SettingsScreen(
                 selected = preferences.themeMode == themeMode,
                 onClick = { viewModel.onThemeModeSelected(themeMode) },
             )
-        }
-
-        item { HorizontalDivider(modifier = Modifier.padding(vertical = 8.dp)) }
-        item { SettingsSectionTitle(stringResource(R.string.settings_accent_color)) }
-        item {
-            FlowRow(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 16.dp),
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
-            ) {
-                AccentColor.entries.forEach { accentColor ->
-                    AccentColorSwatch(
-                        accentColor = accentColor,
-                        selected = preferences.accentColor == accentColor,
-                        onClick = { viewModel.onAccentColorSelected(accentColor) },
-                    )
-                }
-            }
         }
 
         item { HorizontalDivider(modifier = Modifier.padding(vertical = 8.dp)) }
@@ -166,47 +136,8 @@ private fun ThemeModeRow(themeMode: ThemeMode, selected: Boolean, onClick: () ->
     }
 }
 
-@Composable
-private fun AccentColorSwatch(accentColor: AccentColor, selected: Boolean, onClick: () -> Unit) {
-    val swatchColor = accentColor.seedColor ?: MaterialTheme.colorScheme.primary
-    Column(horizontalAlignment = Alignment.CenterHorizontally) {
-        Row(
-            modifier = Modifier
-                .size(40.dp)
-                .clip(CircleShape)
-                .background(swatchColor)
-                .border(
-                    width = if (selected) 2.dp else 0.dp,
-                    color = MaterialTheme.colorScheme.onSurface,
-                    shape = CircleShape,
-                )
-                .clickable(onClick = onClick),
-            horizontalArrangement = Arrangement.Center,
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            if (selected) {
-                Icon(
-                    imageVector = Icons.Filled.Check,
-                    contentDescription = stringResource(accentColor.labelRes()),
-                    tint = Color.White,
-                )
-            }
-        }
-    }
-}
-
 private fun ThemeMode.labelRes(): Int = when (this) {
     ThemeMode.SYSTEM -> R.string.settings_theme_system
     ThemeMode.LIGHT -> R.string.settings_theme_light
     ThemeMode.DARK -> R.string.settings_theme_dark
-}
-
-private fun AccentColor.labelRes(): Int = when (this) {
-    AccentColor.DYNAMIC -> R.string.settings_accent_dynamic
-    AccentColor.INDIGO -> R.string.settings_accent_indigo
-    AccentColor.TEAL -> R.string.settings_accent_teal
-    AccentColor.DEEP_PURPLE -> R.string.settings_accent_deep_purple
-    AccentColor.RED -> R.string.settings_accent_red
-    AccentColor.BLUE_GREY -> R.string.settings_accent_blue_grey
-    AccentColor.DARK_GREY -> R.string.settings_accent_dark_grey
 }

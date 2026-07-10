@@ -5,7 +5,6 @@ import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
-import com.dev.victor.spaper.domain.model.AccentColor
 import com.dev.victor.spaper.domain.model.GRID_COLUMNS_RANGE
 import com.dev.victor.spaper.domain.model.ThemeMode
 import com.dev.victor.spaper.domain.model.UserPreferences
@@ -21,7 +20,6 @@ class UserPreferencesRepositoryImpl @Inject constructor(
 
     private object Keys {
         val THEME_MODE = stringPreferencesKey("theme_mode")
-        val ACCENT_COLOR = stringPreferencesKey("accent_color")
         val GRID_COLUMNS = intPreferencesKey("grid_columns")
     }
 
@@ -29,8 +27,6 @@ class UserPreferencesRepositoryImpl @Inject constructor(
         UserPreferences(
             themeMode = preferences[Keys.THEME_MODE]?.let { runCatching { ThemeMode.valueOf(it) }.getOrNull() }
                 ?: ThemeMode.SYSTEM,
-            accentColor = preferences[Keys.ACCENT_COLOR]?.let { runCatching { AccentColor.valueOf(it) }.getOrNull() }
-                ?: AccentColor.DYNAMIC,
             gridColumns = preferences[Keys.GRID_COLUMNS]?.coerceIn(GRID_COLUMNS_RANGE.first, GRID_COLUMNS_RANGE.last)
                 ?: GRID_COLUMNS_RANGE.first,
         )
@@ -38,10 +34,6 @@ class UserPreferencesRepositoryImpl @Inject constructor(
 
     override suspend fun setThemeMode(themeMode: ThemeMode) {
         dataStore.edit { it[Keys.THEME_MODE] = themeMode.name }
-    }
-
-    override suspend fun setAccentColor(accentColor: AccentColor) {
-        dataStore.edit { it[Keys.ACCENT_COLOR] = accentColor.name }
     }
 
     override suspend fun setGridColumns(gridColumns: Int) {
