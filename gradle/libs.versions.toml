@@ -1,36 +1,36 @@
 [versions]
 # Build tooling
-agp = "8.9.3"
-kotlin = "2.0.21"
-ksp = "2.0.21-1.0.28"
+agp = "9.2.1"
+kotlin = "2.4.0"
+ksp = "2.3.2"
 
 # AndroidX core / lifecycle
-coreKtx = "1.15.0"
-lifecycle = "2.8.7"
-activityCompose = "1.9.3"
+coreKtx = "1.19.0"
+lifecycle = "2.11.0"
+activityCompose = "1.13.0"
 
 # Compose
-composeBom = "2024.12.01"
-navigationCompose = "2.8.5"
+composeBom = "2026.06.01"
+navigationCompose = "2.9.8"
 
 # DI
-hilt = "2.52"
-hiltNavigationCompose = "1.2.0"
+hilt = "2.60.1"
+hiltNavigationCompose = "1.4.0"
 
 # Networking / serialization
-retrofit = "2.11.0"
-okhttp = "4.12.0"
-kotlinxSerialization = "1.7.3"
+retrofit = "3.0.0"
+okhttp = "5.4.0"
+kotlinxSerialization = "1.11.0"
 
 # Image loading
 coil = "2.7.0"
 
 # Local persistence (used from Phase 2+)
-datastore = "1.1.1"
+datastore = "1.2.1"
 
 # Test
 junit = "4.13.2"
-coroutinesTest = "1.9.0"
+coroutinesTest = "1.11.0"
 
 [libraries]
 # AndroidX core / lifecycle

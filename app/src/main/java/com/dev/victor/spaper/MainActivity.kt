@@ -44,7 +44,7 @@ private fun PlaceholderScreen(modifier: Modifier = Modifier) {
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,
     ) {
-        Text(text = "SimplyPaper", style = MaterialTheme.typography.headlineMedium)
+        Text(text = "New SimplyPaper", style = MaterialTheme.typography.headlineMedium)
         Text(text = "Simple images, perfect screens", style = MaterialTheme.typography.bodyMedium)
     }
 }
