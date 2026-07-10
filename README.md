@@ -1,61 +1,56 @@
-# Simplypaper Android
+# SimplyPaper Android
 
-SimplyPaper es una app que te ofrece los mejores fondos de pantalla para tu smartphone con un fabuloso diseño, innovador y sencillo de utilizar.
+SimplyPaper is a wallpaper app that offers simple, minimalist images and illustrations to
+decorate your phone's screen. Browse wallpapers by category, preview them fullscreen, and set,
+download, or share them. Wallpapers are served from a Flickr account.
 
+- **Play Store:** https://play.google.com/store/apps/details?id=com.dev.victor.spaper
+- **Images server:** [Flickr](https://flickr.com)
 
-## Screenshots
+## Status: modernization in progress
 
-![App Screenshot](https://vicbox.tech/resources/publi_ingles2.png)
+The app is being rebuilt from its original 2015-era Java/XML codebase into a modern
+**Kotlin + Jetpack Compose** app. See the phased roadmap for the full plan.
 
-## Características:
+- `app/` — the new Kotlin + Compose application (the product that ships).
+- `legacy/` — the original Java/XML app, kept **only** as read-only reference while screens are
+  ported. It is not a Gradle module and does not build or ship; it will be deleted once the
+  rewrite is complete.
 
-* Compatibilidad con Android 6.0 Marshmallows.
-* Integración con Notificaciones
-* Constante actualización de ilustraciones.
-* Resolución 3K o Full HD (Depende de tu smartphone).
-* Las ilustraciones están diseñadas para smartphones en orientación portrait.
-* La app cuenta con una categoría exclusiva para Tablets. (No usar estas ilustraciones en smartphones pues no se verán bien.)
-* Lista de categorías.
-* Lista de todas las imágenes.
-* Vista previa a pantalla completa de cada ilustración.
-* Las imágenes se adaptan a tu pantalla.
-* Múltiples opciones para interactuar con las ilustraciones.
-* Opción de compartir las imágenes en redes sociales.
-* Opción para descargar y guardar las imágenes.
-* Carga rápida de las ilustraciones.
-* Comunidad en G+ activa.
-* Sección de ayuda y sugerencias.
+### Tech stack (new app)
 
-## Lanzamiento
-30 dic 2015
+- Kotlin, Coroutines/Flow
+- Jetpack Compose + Material 3
+- MVVM with a domain/data layering, Hilt for dependency injection
+- Retrofit + OkHttp + kotlinx.serialization (Flickr REST API)
+- Coil for image loading
+- Gradle Kotlin DSL with a version catalog (`gradle/libs.versions.toml`)
 
-## Última Actualización
-29 ene 2020
+Requirements: `minSdk 24`, `compileSdk`/`targetSdk 35`, JDK 17.
 
-## Versión
-2.1.4
+## Building
 
-## Tech Stack
+1. Install Android Studio (with the Android SDK) and JDK 17.
+2. Provide your Flickr credentials in `local.properties` (this file is git-ignored):
 
-**Client:** Android SDK, JAVA, Material Design
-**Images Server:** [Flickr](https://flickr.com)
+   ```properties
+   flickr.apiKey=YOUR_FLICKR_API_KEY
+   flickr.userId=YOUR_FLICKR_USER_ID
+   ```
 
+   If omitted, the build falls back to the project's existing public values so the app still runs.
+   The previously committed key is public in git history and should be rotated.
+3. Build and run:
 
-## Play Store link:
-
-[SimplyPaper - Wallpapers in Google PlayStore](https://play.google.com/store/apps/details?id=com.dev.victor.spaper)
-
-
-## Acknowledgements
-
- - [Flickr](https://flickr.com)
-
+   ```bash
+   ./gradlew assembleDebug   # build
+   ./gradlew test            # unit tests
+   ```
 
 ## License
 
 [CC BY-NC 3.0](https://creativecommons.org/licenses/by-nc/3.0/)
 
-
 ## Feedback
 
-If you have any feedback, please reach out to us at victoralvarado.dev@gmail.com
+If you have any feedback, please reach out at victoralvarado.dev@gmail.com
