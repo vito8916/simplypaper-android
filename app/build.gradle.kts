@@ -101,6 +101,10 @@ dependencies {
     // Local persistence
     implementation(libs.androidx.datastore.preferences)
 
+    // Paging
+    implementation(libs.androidx.paging.runtime)
+    implementation(libs.androidx.paging.compose)
+
     // Test
     testImplementation(libs.junit)
     testImplementation(libs.kotlinx.coroutines.test)

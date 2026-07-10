@@ -13,5 +13,8 @@ data class PhotosetPhotosResponse(
 data class PhotosetPhotosPage(
     val id: String = "",
     val title: String = "",
+    val page: Int = 0,
+    val pages: Int = 0,
+    val perpage: Int = 0,
     val photo: List<PhotoDto> = emptyList(),
 )

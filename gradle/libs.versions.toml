@@ -28,6 +28,9 @@ coil = "2.7.0"
 # Local persistence (used from Phase 2+)
 datastore = "1.2.1"
 
+# Paging (Phase 3+)
+paging = "3.5.0"
+
 # Test
 junit = "4.13.2"
 coroutinesTest = "1.11.0"
@@ -67,6 +70,10 @@ coil-compose = { group = "io.coil-kt", name = "coil-compose", version.ref = "coi
 
 # Local persistence
 androidx-datastore-preferences = { group = "androidx.datastore", name = "datastore-preferences", version.ref = "datastore" }
+
+# Paging
+androidx-paging-runtime = { group = "androidx.paging", name = "paging-runtime", version.ref = "paging" }
+androidx-paging-compose = { group = "androidx.paging", name = "paging-compose", version.ref = "paging" }
 
 # Test
 junit = { group = "junit", name = "junit", version.ref = "junit" }

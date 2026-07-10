@@ -34,6 +34,8 @@ interface FlickrApi {
     suspend fun getAlbumPhotos(
         @Query("photoset_id") photosetId: String,
         @Query("user_id") userId: String,
+        @Query("page") page: Int = 1,
+        @Query("per_page") perPage: Int = 100,
         @Query("extras") extras: String = "original_format",
     ): PhotosetPhotosResponse
 }

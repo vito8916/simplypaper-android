@@ -10,11 +10,19 @@
     <string name="nav_back">Navigate back</string>
 
     <!-- Placeholder screens -->
-    <string name="placeholder_home_body">An infinite-scrolling grid of every wallpaper is coming in the next phase.</string>
-    <string name="placeholder_collections_body">Your Flickr albums will show up here as browsable collections.</string>
     <string name="placeholder_downloads_body">Your downloaded wallpapers will show up here.</string>
     <string name="about_body">SimplyPaper is a simple wallpaper app backed by Flickr.</string>
     <string name="legal_body">Legal and licensing information will go here.</string>
+
+    <!-- Browse screens (Phase 3) -->
+    <string name="filter_all">All</string>
+    <string name="error_loading_wallpapers">Couldn\'t load wallpapers. Check your connection and try again.</string>
+    <string name="error_loading_collections">Couldn\'t load collections. Check your connection and try again.</string>
+    <string name="retry">Retry</string>
+    <plurals name="album_photo_count">
+        <item quantity="one">%d photo</item>
+        <item quantity="other">%d photos</item>
+    </plurals>
 
     <!-- Settings -->
     <string name="settings_theme">Theme</string>
