@@ -1,0 +1,29 @@
+# Built application files, caches, and generated output
+*.apk
+*.aar
+*.ap_
+*.aab
+*.dex
+*.class
+build/
+.gradle/
+.cxx/
+
+# Local configuration (SDK location, secrets — must never be committed)
+local.properties
+
+# IDE
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Keystore files (keep signing keys out of VCS)
+*.jks
+*.keystore
+
+# Kotlin
+.kotlin/
