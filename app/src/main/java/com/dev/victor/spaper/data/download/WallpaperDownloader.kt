@@ -14,7 +14,7 @@ import kotlinx.coroutines.withContext
 import okhttp3.OkHttpClient
 import okhttp3.Request
 
-private const val RELATIVE_DIRECTORY = "SimplyPaper"
+internal const val RELATIVE_DIRECTORY = "SimplyPaper"
 
 /**
  * Downloads a wallpaper and writes it through [MediaStore] into `Pictures/SimplyPaper/`, the

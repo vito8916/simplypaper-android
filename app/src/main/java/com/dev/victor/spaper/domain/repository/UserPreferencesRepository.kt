@@ -10,4 +10,6 @@ interface UserPreferencesRepository {
     suspend fun setThemeMode(themeMode: ThemeMode)
 
     suspend fun setGridColumns(gridColumns: Int)
+
+    suspend fun setOnboardingCompleted()
 }

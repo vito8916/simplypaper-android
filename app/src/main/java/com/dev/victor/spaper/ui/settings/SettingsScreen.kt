@@ -12,6 +12,7 @@ import androidx.compose.material.icons.automirrored.filled.ArrowForwardIos
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Remove
 import androidx.compose.material.icons.outlined.Gavel
+import androidx.compose.material.icons.outlined.HelpOutline
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -34,6 +35,7 @@ import com.dev.victor.spaper.domain.model.ThemeMode
 
 @Composable
 fun SettingsScreen(
+    onHelpClick: () -> Unit,
     onAboutClick: () -> Unit,
     onTermsClick: () -> Unit,
     modifier: Modifier = Modifier,
@@ -82,6 +84,20 @@ fun SettingsScreen(
 
         item { HorizontalDivider(modifier = Modifier.padding(vertical = 8.dp)) }
         item { SettingsSectionTitle(stringResource(R.string.settings_about_section)) }
+        item {
+            ListItem(
+                headlineContent = { Text(stringResource(R.string.settings_help)) },
+                leadingContent = { Icon(Icons.Outlined.HelpOutline, contentDescription = null) },
+                trailingContent = {
+                    Icon(
+                        Icons.AutoMirrored.Filled.ArrowForwardIos,
+                        contentDescription = null,
+                        modifier = Modifier.size(16.dp),
+                    )
+                },
+                modifier = Modifier.clickable(onClick = onHelpClick),
+            )
+        }
         item {
             ListItem(
                 headlineContent = { Text(stringResource(R.string.settings_about)) },

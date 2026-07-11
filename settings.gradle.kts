@@ -25,4 +25,3 @@ dependencyResolutionManagement {
 
 rootProject.name = "SimplyPaper"
 include(":app")
-// NOTE: legacy/ is deliberately NOT included — it is reference-only and must never build or ship.

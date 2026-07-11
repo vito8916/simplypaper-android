@@ -1,17 +1,33 @@
-<?xml version="1.0" encoding="utf-8"?>
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
-    android:viewportWidth="108"
-    android:viewportHeight="108">
-    <!-- Simple "framed wallpaper" glyph inside the adaptive safe zone. -->
-    <path
-        android:fillColor="#FFFFFF"
-        android:pathData="M34,34h40a4,4 0 0,1 4,4v32a4,4 0 0,1 -4,4h-40a4,4 0 0,1 -4,-4v-32a4,4 0 0,1 4,-4z" />
-    <path
-        android:fillColor="#1E88E5"
-        android:pathData="M38,66l11,-14l7,9l6,-7l8,12z" />
-    <path
-        android:fillColor="#1E88E5"
-        android:pathData="M64,46m-4,0a4,4 0 1,0 8,0a4,4 0 1,0 -8,0z" />
+    android:viewportWidth="700"
+    android:viewportHeight="700">
+  <group android:scaleX="0.7"
+      android:scaleY="0.7"
+      android:translateX="105"
+      android:translateY="105">
+    <group>
+      <clip-path
+          android:pathData="M64,0L636,0A64,64 0,0 1,700 64L700,636A64,64 0,0 1,636 700L64,700A64,64 0,0 1,0 636L0,64A64,64 0,0 1,64 0z"/>
+      <path
+          android:pathData="M230.97,157.74H381.39V308.16H230.97V157.74Z"
+          android:fillColor="#FFF668"/>
+      <path
+          android:pathData="M200,233.06L304.64,125L412.7,229.64L308.06,337.7L200,233.06Z"
+          android:fillColor="#FFF668"/>
+      <path
+          android:pathData="M208.27,190.01l140.73,-54.45l54.23,140.16l-140.73,54.45z"
+          android:fillColor="#FFF668"/>
+      <path
+          android:pathData="M209.18,277.73l52.09,-141.62l141.05,51.89l-52.09,141.62z"
+          android:fillColor="#FFF668"/>
+      <path
+          android:pathData="M171.29,407.06C194.65,363.52 257.08,363.52 280.44,407.06L388.63,608.75C410.76,650.01 380.87,699.96 334.05,699.96H117.68C70.86,699.96 40.97,650.01 63.1,608.75L171.29,407.06Z"
+          android:fillColor="#F9F7EF"/>
+      <path
+          android:pathData="M415.24,318.08C438.59,274.53 501.04,274.53 524.39,318.08L680.56,609.24C702.69,650.5 672.8,700.44 625.98,700.44H313.65C266.83,700.44 236.94,650.5 259.07,609.24L415.24,318.08Z"
+          android:fillColor="#ffffff"/>
+    </group>
+  </group>
 </vector>

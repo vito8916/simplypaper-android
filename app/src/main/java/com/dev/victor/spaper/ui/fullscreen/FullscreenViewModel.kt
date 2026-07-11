@@ -56,6 +56,12 @@ class FullscreenViewModel @Inject constructor(
     private val wallpaperId: String = checkNotNull(savedStateHandle["wallpaperId"])
     private val wallpaperUrl: String = checkNotNull(savedStateHandle["wallpaperUrl"])
 
+    // Wallpapers opened from the Downloads screen point at a content:// Uri already in
+    // Pictures/SimplyPaper; downloading again would be redundant (and WallpaperDownloader can't
+    // fetch a content Uri over HTTP anyway), so the download action only makes sense for the
+    // remote http(s) Flickr URLs.
+    val showDownloadAction: Boolean = !wallpaperUrl.startsWith("content://")
+
     private val _uiState = MutableStateFlow<FullscreenUiState>(FullscreenUiState.Loading)
     val uiState: StateFlow<FullscreenUiState> = _uiState.asStateFlow()
 

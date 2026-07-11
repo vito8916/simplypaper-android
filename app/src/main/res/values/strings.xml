@@ -9,10 +9,53 @@
     <string name="nav_settings">Settings</string>
     <string name="nav_back">Navigate back</string>
 
-    <!-- Placeholder screens -->
-    <string name="placeholder_downloads_body">Your downloaded wallpapers will show up here.</string>
+    <!-- Onboarding -->
+    <string name="onboarding_title_1">Welcome to SimplyPaper</string>
+    <string name="onboarding_body_1">Simple images, perfect screens</string>
+    <string name="onboarding_title_2">Hundreds of wallpapers</string>
+    <string name="onboarding_body_2">A curated collection, with new additions every week</string>
+    <string name="onboarding_title_3">Smart images</string>
+    <string name="onboarding_body_3">No need to crop — wallpapers adapt to your screen</string>
+    <string name="onboarding_title_4">Download or share</string>
+    <string name="onboarding_body_4">Save wallpapers to your device or share them with friends</string>
+    <string name="onboarding_title_5">Ready for a stunning screen?</string>
+    <string name="onboarding_body_5">Explore the full collection and find your favorites</string>
+    <string name="onboarding_skip">Skip</string>
+    <string name="onboarding_next">Next</string>
+    <string name="onboarding_get_started">Get started</string>
+
+    <!-- About -->
     <string name="about_body">SimplyPaper is a simple wallpaper app backed by Flickr.</string>
+    <string name="about_tagline">Simple images, perfect screens</string>
+    <string name="about_developer_label">Developer</string>
+    <string name="about_developer_name">Victor Alvarado</string>
+    <string name="about_content_source_label">Content source</string>
+    <string name="about_content_source_body">All wallpapers are curated and hosted on Flickr.</string>
+    <string name="about_version_label">Version %s</string>
+    <string name="about_send_feedback">Send feedback</string>
+
+    <!-- Legal -->
     <string name="legal_body">Legal and licensing information will go here.</string>
+
+    <!-- Help -->
+    <string name="help_title">Help</string>
+    <string name="help_topics_section">How to</string>
+    <string name="help_topic_set_wallpaper_title">Set as wallpaper</string>
+    <string name="help_topic_set_wallpaper_body">Open a wallpaper, tap the actions button, then choose Set wallpaper. Pick home screen, lock screen, or both.</string>
+    <string name="help_topic_download_title">Download an image</string>
+    <string name="help_topic_download_body">Open a wallpaper, tap the actions button, then choose Download. It\'s saved to Pictures/SimplyPaper.</string>
+    <string name="help_topic_share_title">Share an image</string>
+    <string name="help_topic_share_body">Open a wallpaper, tap the actions button, then choose Share to send it through any app on your device.</string>
+    <string name="help_topic_downloads_section_title">Downloads section</string>
+    <string name="help_topic_downloads_section_body">The Downloads tab lists every wallpaper you\'ve saved, so you can revisit or re-set them anytime.</string>
+    <string name="help_feedback_section">Suggestions</string>
+    <string name="help_feedback_intro">Have an idea or found a problem? Send it straight to the developer.</string>
+    <string name="help_feedback_name_label">Your name</string>
+    <string name="help_feedback_subject_label">Subject</string>
+    <string name="help_feedback_comment_label">Comment</string>
+    <string name="help_feedback_error_required">This field can\'t be empty</string>
+    <string name="help_feedback_send">Send</string>
+    <string name="help_feedback_no_email_app">No email app found</string>
 
     <!-- Browse screens (Phase 3) -->
     <string name="filter_all">All</string>
@@ -37,6 +80,10 @@
     <string name="action_share">Share</string>
     <string name="fullscreen_actions_toggle">Wallpaper actions</string>
 
+    <!-- Downloads (Phase 5) -->
+    <string name="downloads_empty_body">Your downloaded wallpapers will show up here.</string>
+    <string name="error_loading_downloads">Couldn\'t load your downloads.</string>
+
     <!-- Settings -->
     <string name="settings_theme">Theme</string>
     <string name="settings_theme_system">System default</string>
@@ -46,6 +93,7 @@
     <string name="settings_grid_columns_decrease">Decrease grid columns</string>
     <string name="settings_grid_columns_increase">Increase grid columns</string>
     <string name="settings_about_section">More</string>
+    <string name="settings_help">Help</string>
     <string name="settings_about">About</string>
     <string name="settings_terms">Terms and Conditions</string>
 </resources>

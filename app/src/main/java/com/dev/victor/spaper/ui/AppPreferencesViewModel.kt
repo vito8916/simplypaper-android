@@ -15,10 +15,12 @@ class AppPreferencesViewModel @Inject constructor(
     userPreferencesRepository: UserPreferencesRepository,
 ) : ViewModel() {
 
-    val userPreferences: StateFlow<UserPreferences> = userPreferencesRepository.userPreferences
+    // Null until the first DataStore read completes, so callers can avoid deciding the nav
+    // start destination (onboarding vs. home) from a default value that may be wrong.
+    val userPreferences: StateFlow<UserPreferences?> = userPreferencesRepository.userPreferences
         .stateIn(
             scope = viewModelScope,
             started = SharingStarted.WhileSubscribed(5_000),
-            initialValue = UserPreferences(),
+            initialValue = null,
         )
 }

@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
@@ -24,6 +25,7 @@ import androidx.compose.material.icons.filled.Download
 import androidx.compose.material.icons.filled.Share
 import androidx.compose.material.icons.filled.Wallpaper
 import androidx.compose.material3.Button
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.FloatingActionButtonMenu
@@ -163,6 +165,7 @@ fun FullscreenScreen(
                     FullscreenActionFabMenu(
                         accentColor = state.accentColor,
                         isBusy = isBusy,
+                        showDownload = viewModel.showDownloadAction,
                         onSetWallpaper = viewModel::setAsWallpaper,
                         onDownload = {
                             if (viewModel.needsLegacyWritePermission()) {
@@ -251,6 +254,7 @@ private fun ZoomableWallpaperImage(bitmap: android.graphics.Bitmap, modifier: Mo
 private fun FullscreenActionFabMenu(
     accentColor: Color,
     isBusy: Boolean,
+    showDownload: Boolean,
     onSetWallpaper: () -> Unit,
     onDownload: () -> Unit,
     onShare: () -> Unit,
@@ -266,17 +270,27 @@ private fun FullscreenActionFabMenu(
         button = {
             ToggleFloatingActionButton(
                 checked = expanded,
-                onCheckedChange = { expanded = it },
+                onCheckedChange = { if (!isBusy) expanded = it },
                 containerColor = { accentColor },
             ) {
-                val icon by remember {
-                    derivedStateOf { if (checkedProgress > 0.5f) Icons.Filled.Close else Icons.Filled.Add }
+                if (isBusy) {
+                    // Actions collapse the menu immediately on tap, so this spinner is the only
+                    // feedback the user gets between tapping an action and its snackbar landing.
+                    CircularProgressIndicator(
+                        modifier = Modifier.size(24.dp),
+                        color = contentColor,
+                        strokeWidth = 2.dp,
+                    )
+                } else {
+                    val icon by remember {
+                        derivedStateOf { if (checkedProgress > 0.5f) Icons.Filled.Close else Icons.Filled.Add }
+                    }
+                    Icon(
+                        painter = rememberVectorPainter(icon),
+                        contentDescription = stringResource(R.string.fullscreen_actions_toggle),
+                        modifier = Modifier.animateIcon({ checkedProgress }, color = { contentColor }),
+                    )
                 }
-                Icon(
-                    painter = rememberVectorPainter(icon),
-                    contentDescription = stringResource(R.string.fullscreen_actions_toggle),
-                    modifier = Modifier.animateIcon({ checkedProgress }, color = { contentColor }),
-                )
             }
         },
     ) {
@@ -290,16 +304,18 @@ private fun FullscreenActionFabMenu(
             containerColor = accentColor,
             contentColor = contentColor,
         )
-        FloatingActionButtonMenuItem(
-            onClick = {
-                expanded = false
-                if (!isBusy) onDownload()
-            },
-            icon = { Icon(Icons.Filled.Download, contentDescription = null) },
-            text = { Text(stringResource(R.string.action_download)) },
-            containerColor = accentColor,
-            contentColor = contentColor,
-        )
+        if (showDownload) {
+            FloatingActionButtonMenuItem(
+                onClick = {
+                    expanded = false
+                    if (!isBusy) onDownload()
+                },
+                icon = { Icon(Icons.Filled.Download, contentDescription = null) },
+                text = { Text(stringResource(R.string.action_download)) },
+                containerColor = accentColor,
+                contentColor = contentColor,
+            )
+        }
         FloatingActionButtonMenuItem(
             onClick = {
                 expanded = false
