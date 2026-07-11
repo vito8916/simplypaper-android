@@ -24,6 +24,19 @@
         <item quantity="other">%d photos</item>
     </plurals>
 
+    <!-- Fullscreen viewer (Phase 4) -->
+    <string name="fullscreen_error_loading">Couldn\'t load this wallpaper. Check your connection and try again.</string>
+    <string name="fullscreen_wallpaper_set">Wallpaper set</string>
+    <string name="fullscreen_wallpaper_set_failed">Couldn\'t set wallpaper</string>
+    <string name="fullscreen_download_success">Saved to Pictures/SimplyPaper</string>
+    <string name="fullscreen_download_failed">Download failed</string>
+    <string name="fullscreen_share_failed">Couldn\'t prepare image to share</string>
+    <string name="fullscreen_write_permission_denied">Storage permission is needed to download</string>
+    <string name="action_set_wallpaper">Set wallpaper</string>
+    <string name="action_download">Download</string>
+    <string name="action_share">Share</string>
+    <string name="fullscreen_actions_toggle">Wallpaper actions</string>
+
     <!-- Settings -->
     <string name="settings_theme">Theme</string>
     <string name="settings_theme_system">System default</string>

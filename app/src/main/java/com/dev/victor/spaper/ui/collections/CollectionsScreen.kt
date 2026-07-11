@@ -14,7 +14,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -31,6 +30,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil.compose.AsyncImage
 import com.dev.victor.spaper.R
 import com.dev.victor.spaper.domain.model.Album
+import com.dev.victor.spaper.ui.common.PageLoadingIndicator
 
 /** Grid of Flickr albums. Tapping one opens [com.dev.victor.spaper.ui.album.AlbumDetailScreen]. */
 @Composable
@@ -44,7 +44,7 @@ fun CollectionsScreen(
     Box(modifier = modifier.fillMaxSize()) {
         when (val state = uiState) {
             is CollectionsUiState.Loading -> {
-                CircularProgressIndicator(modifier = Modifier.align(Alignment.Center))
+                PageLoadingIndicator(modifier = Modifier.align(Alignment.Center))
             }
             is CollectionsUiState.Error -> {
                 Column(

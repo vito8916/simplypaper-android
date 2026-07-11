@@ -8,7 +8,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.grid.GridCells
@@ -16,9 +15,7 @@ import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.FilterChip
-import androidx.compose.material3.LoadingIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -36,15 +33,16 @@ import androidx.paging.compose.itemKey
 import com.dev.victor.spaper.R
 import com.dev.victor.spaper.domain.model.Album
 import com.dev.victor.spaper.domain.model.Wallpaper
+import com.dev.victor.spaper.ui.common.PageLoadingIndicator
 import com.dev.victor.spaper.ui.common.WallpaperGridItem
 
-/**
- * Infinite-scrolling grid of Flickr wallpapers, optionally filtered to a single album. Tapping a
- * wallpaper to view it fullscreen lands in Phase 4.
- */
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
+/** Infinite-scrolling grid of Flickr wallpapers, optionally filtered to a single album. */
 @Composable
-fun HomeScreen(modifier: Modifier = Modifier, viewModel: HomeViewModel = hiltViewModel()) {
+fun HomeScreen(
+    onWallpaperClick: (Wallpaper) -> Unit,
+    modifier: Modifier = Modifier,
+    viewModel: HomeViewModel = hiltViewModel(),
+) {
     val wallpapers = viewModel.wallpapers.collectAsLazyPagingItems()
     val gridColumns by viewModel.gridColumns.collectAsStateWithLifecycle()
     val albums by viewModel.albums.collectAsStateWithLifecycle()
@@ -61,11 +59,7 @@ fun HomeScreen(modifier: Modifier = Modifier, viewModel: HomeViewModel = hiltVie
         Box(modifier = Modifier.fillMaxWidth().weight(1f)) {
             when {
                 wallpapers.loadState.refresh is LoadState.Loading && wallpapers.itemCount == 0 -> {
-                    LoadingIndicator(
-                        modifier = Modifier
-                            .align(Alignment.Center)
-                            .size(84.dp)
-                    )
+                    PageLoadingIndicator(modifier = Modifier.align(Alignment.Center))
                 }
                 wallpapers.loadState.refresh is LoadState.Error && wallpapers.itemCount == 0 -> {
                     ErrorState(
@@ -74,7 +68,7 @@ fun HomeScreen(modifier: Modifier = Modifier, viewModel: HomeViewModel = hiltVie
                     )
                 }
                 else -> {
-                    WallpaperGrid(wallpapers = wallpapers, gridColumns = gridColumns)
+                    WallpaperGrid(wallpapers = wallpapers, gridColumns = gridColumns, onWallpaperClick = onWallpaperClick)
                 }
             }
         }
@@ -109,9 +103,12 @@ private fun AlbumFilterRow(
     }
 }
 
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
-private fun WallpaperGrid(wallpapers: LazyPagingItems<Wallpaper>, gridColumns: Int) {
+private fun WallpaperGrid(
+    wallpapers: LazyPagingItems<Wallpaper>,
+    gridColumns: Int,
+    onWallpaperClick: (Wallpaper) -> Unit,
+) {
     LazyVerticalGrid(
         columns = GridCells.Fixed(gridColumns),
         contentPadding = PaddingValues(8.dp),
@@ -125,6 +122,7 @@ private fun WallpaperGrid(wallpapers: LazyPagingItems<Wallpaper>, gridColumns: I
                 WallpaperGridItem(
                     imageUrl = wallpaper.thumbnailUrl,
                     contentDescription = wallpaper.title,
+                    onClick = { onWallpaperClick(wallpaper) },
                 )
             }
         }
@@ -135,7 +133,7 @@ private fun WallpaperGrid(wallpapers: LazyPagingItems<Wallpaper>, gridColumns: I
                     modifier = Modifier.fillMaxWidth().height(160.dp),
                     contentAlignment = Alignment.Center,
                 ) {
-                    LoadingIndicator(modifier = Modifier.size(84.dp))
+                    PageLoadingIndicator()
                 }
             }
         }

@@ -1,5 +1,6 @@
 package com.dev.victor.spaper.ui.common
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -16,6 +17,7 @@ fun WallpaperGridItem(
     imageUrl: String,
     contentDescription: String?,
     modifier: Modifier = Modifier,
+    onClick: (() -> Unit)? = null,
 ) {
     AsyncImage(
         model = imageUrl,
@@ -25,5 +27,6 @@ fun WallpaperGridItem(
             .clip(RoundedCornerShape(20.dp))
             .aspectRatio(0.65f)
             .fillMaxWidth()
+            .let { if (onClick != null) it.clickable(onClick = onClick) else it }
     )
 }

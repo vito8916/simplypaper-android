@@ -97,6 +97,7 @@ dependencies {
 
     // Image loading
     implementation(libs.coil.compose)
+    implementation(libs.androidx.palette)
 
     // Local persistence
     implementation(libs.androidx.datastore.preferences)

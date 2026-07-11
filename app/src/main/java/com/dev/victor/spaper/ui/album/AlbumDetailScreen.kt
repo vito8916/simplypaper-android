@@ -10,7 +10,6 @@ import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.material3.Button
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -23,18 +22,23 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.dev.victor.spaper.R
 import com.dev.victor.spaper.domain.model.Wallpaper
+import com.dev.victor.spaper.ui.common.PageLoadingIndicator
 import com.dev.victor.spaper.ui.common.WallpaperGridItem
 
-/** Wallpapers inside a single album. Tapping one to view it fullscreen lands in Phase 4. */
+/** Wallpapers inside a single album. */
 @Composable
-fun AlbumDetailScreen(modifier: Modifier = Modifier, viewModel: AlbumDetailViewModel = hiltViewModel()) {
+fun AlbumDetailScreen(
+    onWallpaperClick: (Wallpaper) -> Unit,
+    modifier: Modifier = Modifier,
+    viewModel: AlbumDetailViewModel = hiltViewModel(),
+) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val gridColumns by viewModel.gridColumns.collectAsStateWithLifecycle()
 
     Box(modifier = modifier.fillMaxSize()) {
         when (val state = uiState) {
             is AlbumDetailUiState.Loading -> {
-                CircularProgressIndicator(modifier = Modifier.align(Alignment.Center))
+                PageLoadingIndicator(modifier = Modifier.align(Alignment.Center))
             }
             is AlbumDetailUiState.Error -> {
                 Column(
@@ -55,7 +59,11 @@ fun AlbumDetailScreen(modifier: Modifier = Modifier, viewModel: AlbumDetailViewM
                     modifier = Modifier.fillMaxSize(),
                 ) {
                     items(state.wallpapers, key = Wallpaper::id) { wallpaper ->
-                        WallpaperGridItem(imageUrl = wallpaper.thumbnailUrl, contentDescription = wallpaper.title)
+                        WallpaperGridItem(
+                            imageUrl = wallpaper.thumbnailUrl,
+                            contentDescription = wallpaper.title,
+                            onClick = { onWallpaperClick(wallpaper) },
+                        )
                     }
                 }
             }

@@ -25,6 +25,7 @@ kotlinxSerialization = "1.11.0"
 
 # Image loading
 coil = "2.7.0"
+palette = "1.0.0"
 
 # Local persistence (used from Phase 2+)
 datastore = "1.2.1"
@@ -68,6 +69,7 @@ kotlinx-serialization-json = { group = "org.jetbrains.kotlinx", name = "kotlinx-
 
 # Image loading
 coil-compose = { group = "io.coil-kt", name = "coil-compose", version.ref = "coil" }
+androidx-palette = { group = "androidx.palette", name = "palette-ktx", version.ref = "palette" }
 
 # Local persistence
 androidx-datastore-preferences = { group = "androidx.datastore", name = "datastore-preferences", version.ref = "datastore" }
