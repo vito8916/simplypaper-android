@@ -4,17 +4,16 @@ import android.content.Intent
 import android.net.Uri
 import android.widget.Toast
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Feedback
+import androidx.compose.material.icons.outlined.Code
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.Link
 import androidx.compose.material.icons.outlined.Person
@@ -27,9 +26,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -37,10 +34,12 @@ import com.dev.victor.spaper.BuildConfig
 import com.dev.victor.spaper.R
 import com.dev.victor.spaper.ui.common.FEEDBACK_EMAIL
 
+private const val GITHUB_URL = "https://github.com/vito8916"
+
 @Composable
 fun AboutScreen(modifier: Modifier = Modifier) {
     val context = LocalContext.current
-    val feedbackNoEmailApp = stringResource(R.string.help_feedback_no_email_app)
+    val feedbackNoEmailApp = stringResource(R.string.feedback_no_email_app)
 
     LazyColumn(
         modifier = modifier.fillMaxWidth(),
@@ -54,21 +53,11 @@ fun AboutScreen(modifier: Modifier = Modifier) {
                     .padding(horizontal = 24.dp, vertical = 8.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
-                // R.mipmap.ic_launcher is an <adaptive-icon> XML; painterResource can't load
-                // that format, so the background/foreground layers are composed by hand here.
-                Box(
-                    modifier = Modifier
-                        .size(96.dp)
-                        .clip(CircleShape)
-                        .background(colorResource(R.color.ic_launcher_background)),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    Image(
-                        painter = painterResource(R.drawable.ic_launcher_foreground),
-                        contentDescription = null,
-                        modifier = Modifier.size(72.dp),
-                    )
-                }
+                Image(
+                    painter = painterResource(R.drawable.spaper_logo_c),
+                    contentDescription = null,
+                    modifier = Modifier.size(96.dp),
+                )
                 Text(
                     text = stringResource(R.string.app_name),
                     style = MaterialTheme.typography.headlineSmall,
@@ -95,6 +84,18 @@ fun AboutScreen(modifier: Modifier = Modifier) {
                 headlineContent = { Text(stringResource(R.string.about_developer_label)) },
                 supportingContent = { Text(stringResource(R.string.about_developer_name)) },
                 leadingContent = { Icon(Icons.Outlined.Person, contentDescription = null) },
+            )
+        }
+        item {
+            ListItem(
+                headlineContent = { Text(stringResource(R.string.about_github_label)) },
+                supportingContent = { Text(stringResource(R.string.about_github_handle)) },
+                leadingContent = { Icon(Icons.Outlined.Code, contentDescription = null) },
+                modifier = Modifier.clickable {
+                    runCatching {
+                        context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(GITHUB_URL)))
+                    }
+                },
             )
         }
         item {

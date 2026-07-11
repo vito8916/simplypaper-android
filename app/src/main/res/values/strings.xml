@@ -29,13 +29,24 @@
     <string name="about_tagline">Simple images, perfect screens</string>
     <string name="about_developer_label">Developer</string>
     <string name="about_developer_name">Victor Alvarado</string>
+    <string name="about_github_label">GitHub</string>
+    <string name="about_github_handle">@vito8916</string>
     <string name="about_content_source_label">Content source</string>
     <string name="about_content_source_body">All wallpapers are curated and hosted on Flickr.</string>
     <string name="about_version_label">Version %s</string>
     <string name="about_send_feedback">Send feedback</string>
+    <string name="feedback_no_email_app">No email app found</string>
 
     <!-- Legal -->
-    <string name="legal_body">Legal and licensing information will go here.</string>
+    <string name="legal_copyright_title">Copyright</string>
+    <string name="legal_copyright_body">This app and its content are protected by copyright law. Copying, reproducing, distributing, publishing, transmitting, broadcasting, or otherwise commercially exploiting any part of this app or its content without prior authorization from the developer or the corresponding rights holders is prohibited.</string>
+    <string name="legal_personal_use_title">Personal use</string>
+    <string name="legal_personal_use_body">You may download wallpapers to your device for personal, non-commercial use only.</string>
+    <string name="legal_ownership_title">Ownership</string>
+    <string name="legal_ownership_body">Victor Alvarado holds the exclusive rights to commercially exploit the images available in this app.</string>
+    <string name="legal_content_source_title">Content source</string>
+    <string name="legal_content_source_body">Wallpapers are sourced from Flickr. Rights to individual photographs belong to their respective owners.</string>
+    <string name="legal_footer">© %1$d SimplyPaper. All rights reserved.</string>
 
     <!-- Help -->
     <string name="help_title">Help</string>
@@ -48,14 +59,6 @@
     <string name="help_topic_share_body">Open a wallpaper, tap the actions button, then choose Share to send it through any app on your device.</string>
     <string name="help_topic_downloads_section_title">Downloads section</string>
     <string name="help_topic_downloads_section_body">The Downloads tab lists every wallpaper you\'ve saved, so you can revisit or re-set them anytime.</string>
-    <string name="help_feedback_section">Suggestions</string>
-    <string name="help_feedback_intro">Have an idea or found a problem? Send it straight to the developer.</string>
-    <string name="help_feedback_name_label">Your name</string>
-    <string name="help_feedback_subject_label">Subject</string>
-    <string name="help_feedback_comment_label">Comment</string>
-    <string name="help_feedback_error_required">This field can\'t be empty</string>
-    <string name="help_feedback_send">Send</string>
-    <string name="help_feedback_no_email_app">No email app found</string>
 
     <!-- Browse screens (Phase 3) -->
     <string name="filter_all">All</string>
