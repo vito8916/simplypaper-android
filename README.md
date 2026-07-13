@@ -1,36 +1,49 @@
 # SimplyPaper Android
 
-SimplyPaper is a wallpaper app that offers simple, minimalist images and illustrations to
+SimplyPaper is a minimalist wallpaper app that offers simple, elegant images and illustrations to
 decorate your phone's screen. Browse wallpapers by category, preview them fullscreen, and set,
-download, or share them. Wallpapers are served from a Flickr account.
+download, or share them.
 
-- **Play Store:** https://play.google.com/store/apps/details?id=com.dev.victor.spaper
-- **Images server:** [Flickr](https://flickr.com)
+The app is completely open-source and serves as a showcase for modern Android development
+practices, having been fully rebuilt from its original 2015 Java/XML codebase.
 
-## Status: modernization in progress
+- **Play Store:** [SimplyPaper](https://play.google.com/store/apps/details?id=com.dev.victor.spaper)
+- **Images source:** [Flickr](https://flickr.com)
 
-The app is being rebuilt from its original 2015-era Java/XML codebase into a modern
-**Kotlin + Jetpack Compose** app. See the phased roadmap for the full plan.
+## Modern Tech Stack
 
-- `app/` — the new Kotlin + Compose application (the product that ships).
-- `legacy/` — the original Java/XML app, kept **only** as read-only reference while screens are
-  ported. It is not a Gradle module and does not build or ship; it will be deleted once the
-  rewrite is complete.
+The app follows modern Android development standards and architecture:
 
-### Tech stack (new app)
+- **100% Kotlin** with Coroutines and Flow for asynchronous operations.
+- **Jetpack Compose** with Material 3 for a modern, fluid user interface.
+- **MVVM Architecture** with a clear separation of concerns (Domain/Data/UI layers).
+- **Hilt** for dependency injection.
+- **Retrofit + OkHttp** for networking with the Flickr REST API.
+- **Paging 3** for efficient loading of large wallpaper collections.
+- **Coil** for fast and modern image loading.
+- **DataStore** for persistent user preferences (Theme, Grid layout).
+- **MediaStore API** for Scoped Storage compliant wallpaper downloads.
+- **Palette API** for dynamic color extraction from wallpapers.
+- **Gradle Kotlin DSL** with a Version Catalog for manageable dependencies.
 
-- Kotlin, Coroutines/Flow
-- Jetpack Compose + Material 3
-- MVVM with a domain/data layering, Hilt for dependency injection
-- Retrofit + OkHttp + kotlinx.serialization (Flickr REST API)
-- Coil for image loading
-- Gradle Kotlin DSL with a version catalog (`gradle/libs.versions.toml`)
+### Requirements
+- **Minimum SDK:** 24 (Android 7.0)
+- **Target SDK:** 37 (Android 15)
+- **JDK:** 17
 
-Requirements: `minSdk 24`, `compileSdk`/`targetSdk 35`, JDK 17.
+## Features
+
+- **Home:** Latest wallpapers and quick category filters.
+- **Collections:** Browse curated albums and categories.
+- **Fullscreen Preview:** High-quality preview with pinch-to-zoom support.
+- **Wallpaper Actions:** Set as Home/Lock screen, Download to gallery, or Share with friends.
+- **Downloads:** Manage previously downloaded wallpapers directly in the app.
+- **Onboarding:** A clean introduction for new users.
+- **Settings:** Customize the experience with dark/light themes and grid column preferences.
 
 ## Building
 
-1. Install Android Studio (with the Android SDK) and JDK 17.
+1. Install **Android Studio** (Ladybug or newer) and **JDK 17**.
 2. Provide your Flickr credentials in `local.properties` (this file is git-ignored):
 
    ```properties
@@ -38,13 +51,12 @@ Requirements: `minSdk 24`, `compileSdk`/`targetSdk 35`, JDK 17.
    flickr.userId=YOUR_FLICKR_USER_ID
    ```
 
-   If omitted, the build falls back to the project's existing public values so the app still runs.
-   The previously committed key is public in git history and should be rotated.
+   *If omitted, the build falls back to the project's public values so the app still runs out of the box.*
 3. Build and run:
 
    ```bash
-   ./gradlew assembleDebug   # build
-   ./gradlew test            # unit tests
+   ./gradlew assembleDebug   # build the APK
+   ./gradlew test            # run unit tests
    ```
 
 ## License
@@ -53,4 +65,4 @@ Requirements: `minSdk 24`, `compileSdk`/`targetSdk 35`, JDK 17.
 
 ## Feedback
 
-If you have any feedback, please reach out at victoralvarado.dev@gmail.com
+If you have any feedback or suggestions, please reach out at victoralvarado.dev@gmail.com
